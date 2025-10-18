@@ -109,6 +109,31 @@ const SETTINGS_SCHEMA = {
     mergeStrategy: MergeStrategy.SHALLOW_MERGE,
   },
 
+  // Planning CLI settings
+  planner: {
+    type: 'object',
+    label: 'Planner',
+    category: 'Planning',
+    requiresRestart: false,
+    default: {},
+    description:
+      'Settings for the multi-model planning orchestrator (models, defaults).',
+    showInDialog: false,
+    properties: {
+      models: {
+        type: 'object',
+        label: 'Planning Models',
+        category: 'Planning',
+        requiresRestart: false,
+        default: {} as Record<string, unknown>,
+        description:
+          'User-defined planning models for multi-model orchestration. Each entry can define: provider (gemini|openai|openai-compatible|anthropic), baseUrl, model, apiKeyEnv, headers.',
+        showInDialog: false,
+        mergeStrategy: MergeStrategy.SHALLOW_MERGE,
+      },
+    },
+  },
+
   general: {
     type: 'object',
     label: 'General',
